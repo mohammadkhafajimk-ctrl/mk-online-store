@@ -1,1 +1,287 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOHAMMAD KHAFAJI | MK STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#101010;color:#fff;
+}
+header{
+background:#080808;
+padding:18px 15px;
+border-bottom:1px solid #b99542;
+}
+.logo{
+text-align:center;color:#d8b45b;
+font-size:27px;font-weight:bold;
+}
+.logo small{
+display:block;font-size:11px;
+letter-spacing:3px;color:#fff;
+margin-top:7px;
+}
+nav{
+display:flex;justify-content:center;
+gap:18px;flex-wrap:wrap;margin-top:18px;
+}
+nav a{color:#fff;text-decoration:none;font-size:13px}
+nav a:hover{color:#d8b45b}
+select{
+background:#222;color:#d8b45b;
+padding:9px;border:1px solid #b99542;
+border-radius:7px;
+}
+.hero{
+text-align:center;padding:55px 15px;
+background:linear-gradient(135deg,#171717,#302511);
+}
+.hero h1{font-size:32px;color:#e4c16d}
+.hero p{margin:18px 0;color:#ddd;line-height:2}
+.btn{
+display:inline-block;background:#c6a04c;
+color:#111;padding:12px 25px;
+border-radius:7px;text-decoration:none;
+font-weight:bold;border:0;cursor:pointer;
+}
+.search{padding:20px;text-align:center}
+.search input{
+width:90%;max-width:500px;
+padding:14px;border-radius:8px;
+border:1px solid #c6a04c;
+background:#222;color:white;
+}
+.section{padding:25px 15px}
+.section h2{
+color:#d8b45b;text-align:center;
+margin-bottom:22px;
+}
+.categories,.products{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;max-width:1000px;margin:auto;
+}
+.category{
+background:#222;padding:22px 8px;
+text-align:center;border:1px solid #393939;
+border-radius:10px;
+}
+.category span{font-size:30px;display:block;margin-bottom:10px}
+.product{
+background:#1d1d1d;border:1px solid #393939;
+border-radius:10px;overflow:hidden;text-align:center;
+padding-bottom:15px;
+}
+.product .picture{
+height:125px;background:#292929;
+display:flex;align-items:center;justify-content:center;
+font-size:48px;
+}
+.product h3{font-size:14px;margin:12px 5px}
+.price{color:#e4c16d;margin:10px}
+.product button{
+background:#c6a04c;border:0;padding:9px 15px;
+border-radius:6px;cursor:pointer;
+}
+.banner{
+margin:20px 15px;padding:35px 15px;
+text-align:center;background:#252016;
+border:1px solid #c6a04c;border-radius:12px;
+}
+.banner h2{color:#e4c16d;margin-bottom:15px}
+.banner p{line-height:2;margin-bottom:15px}
+footer{
+background:#080808;text-align:center;
+padding:30px 15px;color:#aaa;
+line-height:2;font-size:13px;
+border-top:1px solid #b99542;
+}
+footer strong{color:#d8b45b}
+@media(min-width:650px){
+.categories{grid-template-columns:repeat(4,1fr)}
+.products{grid-template-columns:repeat(4,1fr)}
+.hero h1{font-size:44px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+♛ MK
+<small>MOHAMMAD KHAFAJI</small>
+</div>
+
+<nav>
+<a href="#home">خانه</a>
+<a href="#categories">دسته‌بندی</a>
+<a href="#products">محصولات</a>
+<a href="#seller">فروشندگان</a>
+<a href="#contact">تماس</a>
+<select id="language" onchange="changeLanguage()">
+<option value="fa">فارسی</option>
+<option value="ar">العربية</option>
+<option value="en">English</option>
+<option value="ku">کوردی</option>
+</select>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1 id="welcome">به فروشگاه جهانی MK خوش آمدید</h1>
+<p id="subtitle">
+بازاری برای خرید و فروش محصولات در عراق و ایران
+</p>
+<a href="#products" class="btn" id="shopbtn">مشاهده محصولات</a>
+</section>
+
+<div class="search">
+<input type="search" id="search"
+placeholder="جستجوی محصولات..."
+oninput="searchProducts()">
+</div>
+
+<section class="section" id="categories">
+<h2 id="catTitle">دسته‌بندی محصولات</h2>
+<div class="categories">
+<div class="category"><span>👕</span>پوشاک</div>
+<div class="category"><span>👟</span>کفش</div>
+<div class="category"><span>🍯</span>عسل و مواد غذایی</div>
+<div class="category"><span>🌰</span>خشکبار</div>
+<div class="category"><span>📱</span>موبایل و دیجیتال</div>
+<div class="category"><span>🏠</span>لوازم خانه</div>
+<div class="category"><span>🌸</span>زعفران</div>
+<div class="category"><span>🎁</span>سایر محصولات</div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2 id="productTitle">محصولات ویژه MK</h2>
+<div class="products" id="productList">
+
+<div class="product">
+<div class="picture">🌰</div>
+<h3>خشکبار ممتاز MK</h3>
+<div class="price">قیمت به‌زودی</div>
+<button onclick="addCart()">افزودن به سبد</button>
+</div>
+
+<div class="product">
+<div class="picture">🍯</div>
+<h3>عسل طبیعی MK</h3>
+<div class="price">قیمت به‌زودی</div>
+<button onclick="addCart()">افزودن به سبد</button>
+</div>
+
+<div class="product">
+<div class="picture">🌺</div>
+<h3>زعفران ممتاز MK</h3>
+<div class="price">قیمت به‌زودی</div>
+<button onclick="addCart()">افزودن به سبد</button>
+</div>
+
+<div class="product">
+<div class="picture">👟</div>
+<h3>کفش و پوشاک</h3>
+<div class="price">قیمت به‌زودی</div>
+<button onclick="addCart()">افزودن به سبد</button>
+</div>
+
+</div>
+</section>
+
+<section class="banner" id="seller">
+<h2 id="sellerTitle">فروشنده شو در بازار MK</h2>
+<p id="sellerText">
+محصولات خودت را در فروشگاه MK عرضه کن.
+ما از فروش محصولات تو پورسانت دریافت می‌کنیم.
+</p>
+<a href="mailto:mk.store@example.com" class="btn" id="sellerBtn">
+درخواست همکاری
+</a>
+</section>
+
+<footer id="contact">
+<strong>♛ MOHAMMAD KHAFAJI – MK</strong>
+<p>بازار آنلاین ایران و عراق</p>
+<p>© 2026 MK STORE</p>
+</footer>
+
+<script>
+let cart=0;
+
+function addCart(){
+cart++;
+alert("محصول به سبد خرید اضافه شد. تعداد: "+cart);
+}
+
+function searchProducts(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".product").forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(value)?"block":"none";
+});
+}
+
+const translations={
+fa:{
+welcome:"به فروشگاه جهانی MK خوش آمدید",
+subtitle:"بازاری برای خرید و فروش محصولات در عراق و ایران",
+shop:"مشاهده محصولات",cat:"دسته‌بندی محصولات",
+products:"محصولات ویژه MK",
+seller:"فروشنده شو در بازار MK",
+sellerText:"محصولات خودت را در فروشگاه MK عرضه کن. ما از فروش محصولات تو پورسانت دریافت می‌کنیم.",
+sellerBtn:"درخواست همکاری",search:"جستجوی محصولات..."
+},
+ar:{
+welcome:"أهلاً بكم في متجر MK العالمي",
+subtitle:"سوق لشراء وبيع المنتجات في العراق وإيران",
+shop:"تسوق الآن",cat:"أقسام المنتجات",
+products:"منتجات MK المميزة",
+seller:"كن بائعاً في سوق MK",
+sellerText:"اعرض منتجاتك في متجر MK. نحصل على عمولة من المبيعات.",
+sellerBtn:"طلب التعاون",search:"ابحث عن المنتجات..."
+},
+en:{
+welcome:"Welcome to MK Global Store",
+subtitle:"A marketplace for buying and selling in Iraq and Iran",
+shop:"Shop Now",cat:"Product Categories",
+products:"Featured MK Products",
+seller:"Become an MK Seller",
+sellerText:"Sell your products on MK marketplace. We earn a commission from sales.",
+sellerBtn:"Apply Now",search:"Search products..."
+},
+ku:{
+welcome:"بەخێربێن بۆ فرۆشگای جیهانی MK",
+subtitle:"بازاڕێک بۆ کڕین و فرۆشتن لە عێراق و ئێران",
+shop:"بینینی بەرهەمەکان",cat:"بەشەکانی بەرهەم",
+products:"بەرهەمە تایبەتەکانی MK",
+seller:"ببە بە فرۆشیار لە MK",
+sellerText:"بەرهەمەکانت لە فرۆشگای MK بفرۆشە و لە فرۆشتنەکاندا کۆمسیۆن دەدرێت.",
+sellerBtn:"داواکاری هاوکاری",search:"گەڕان بەدوای بەرهەم..."
+}
+};
+
+function changeLanguage(){
+let lang=document.getElementById("language").value;
+let t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="en"?"ltr":"rtl";
+document.getElementById("welcome").innerText=t.welcome;
+document.getElementById("subtitle").innerText=t.subtitle;
+document.getElementById("shopbtn").innerText=t.shop;
+document.getElementById("catTitle").innerText=t.cat;
+document.getElementById("productTitle").innerText=t.products;
+document.getElementById("sellerTitle").innerText=t.seller;
+document.getElementById("sellerText").innerText=t.sellerText;
+document.getElementById("sellerBtn").innerText=t.sellerBtn;
+document.getElementById("search").placeholder=t.search;
+}
+</script>
+
+</body>
+</html>
